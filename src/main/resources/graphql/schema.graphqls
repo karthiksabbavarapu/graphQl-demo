@@ -1,0 +1,62 @@
+# Product Type
+type Product {
+    id: ID!
+    name: String!
+    description: String
+    price: Float!
+    categoryName: String!
+}
+
+# Category Type
+type Category {
+    id: ID!
+    name: String!
+    description: String
+    products: [Product]
+}
+
+# Query definitions
+type Query {
+    # Product queries
+    getAllProducts: [Product]
+    getProductById(id: ID!): Product
+
+    # Category queries
+    getAllCategories: [Category]
+    getCategoryById(id: ID!): Category
+}
+
+# Mutation definitions
+type Mutation {
+    # Product mutations
+    addProduct(
+        name: String!
+        description: String
+        price: Float!
+        categoryId: ID!
+    ): Product
+
+    updateProduct(
+        id: ID!
+        name: String
+        description: String
+        price: Float
+        categoryId: ID
+    ): Product
+
+    deleteProduct(id: ID!): Boolean
+
+    # Category mutations
+    addCategory(
+        name: String!
+        description: String
+    ): Category
+
+    updateCategory(
+        id: ID!
+        name: String
+        description: String
+    ): Category
+
+    deleteCategory(id: ID!): Boolean
+}
